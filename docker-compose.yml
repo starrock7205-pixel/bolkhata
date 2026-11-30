@@ -1,0 +1,18 @@
+services:
+  bolkhata:
+    build: .
+    image: bolkhata:local
+    container_name: bolkhata
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      # Optional. Leave empty (or omit) for the zero-key demo.
+      GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      WISPR_FLOW_API_KEY: "${WISPR_FLOW_API_KEY:-}"
+      GEMINI_MODEL: "${GEMINI_MODEL:-gemini-2.5-flash}"
+      OPENAI_MODEL: "${OPENAI_MODEL:-gpt-4o-mini}"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

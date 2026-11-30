@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <meta
+    name="description"
+    content="BolKhata — a voice-first kirana khata with multilingual self-correction and a Zero-Mutation Shield. Built for India Runs on Voice."
+  />
+  <title>BolKhata — Bolo. Khata ho jaayega.</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d6047'/%3E%3Ctext x='32' y='45' font-size='38' font-family='Georgia,serif' text-anchor='middle' fill='%23fffdf8'%3E%E2%82%B9%3C/text%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-mic" viewBox="0 0 24 24">
+      <rect x="9" y="3" width="6" height="11" rx="3"></rect>
+      <path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"></path>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3 4.5 6v5.5c0 4.6 3.1 7.6 7.5 9.5 4.4-1.9 7.5-4.9 7.5-9.5V6L12 3Z"></path>
+      <path d="m8.7 11.8 2.2 2.2 4.5-4.6"></path>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h15M13 6l6 6-6 6"></path>
+    </symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24">
+      <path d="M4 9h10a5 5 0 0 1 0 10H8"></path>
+      <path d="m8 5-4 4 4 4"></path>
+    </symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24">
+      <path d="M20 11a8 8 0 1 0-2.3 6.3"></path>
+      <path d="M20 4v7h-7"></path>
+    </symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24">
+      <path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.4-4.8A8.5 8.5 0 1 1 20.5 11.6Z"></path>
+      <path d="M8.2 7.9c.3-.5.5-.5.8-.5h.6c.2 0 .4.1.6.5l.7 1.6c.1.3 0 .5-.2.7l-.6.7c-.1.2-.2.4 0 .7.5.8 1.2 1.5 2.1 2 .3.2.5.1.7-.1l.7-.8c.2-.2.4-.3.7-.2l1.5.7c.3.2.5.3.5.6 0 .8-.4 1.6-1 2-.5.4-1.2.6-2 .5-1.3-.2-2.6-.8-3.7-1.7-1.1-.9-2-2.1-2.4-3.3-.3-.9-.2-1.7.2-2.4Z"></path>
+    </symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="11" height="12" rx="2"></rect>
+      <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"></path>
+    </symbol>
+    <symbol id="i-x" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"></path>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5V5.5Z"></path>
+      <path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5Z"></path>
+      <path d="M8 7h8M8 10.5h5"></path>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"></path>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12 4.5 4.5L19 7"></path>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <path d="M12 3 2.8 20h18.4L12 3Z"></path>
+      <path d="M12 9v5M12 17.2v.1"></path>
+    </symbol>
+    <symbol id="i-external" viewBox="0 0 24 24">
+      <path d="M14 4h6v6M20 4l-9 9"></path>
+      <path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"></path>
+    </symbol>
+  </svg>
+
+  <div class="boot-screen" id="bootScreen" role="status" aria-live="polite">
+    <div class="boot-inner">
+      <div class="brand-mark brand-mark-lg">
+        <span class="brand-glyph">₹</span>
+        <span class="brand-wave"><i></i><i></i><i></i></span>
+      </div>
+      <p class="boot-title">Opening the khata…</p>
+      <p class="boot-sub" id="bootSub">Local ledger · zero keys</p>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="BolKhata home">
+      <span class="brand-mark" aria-hidden="true">
+        <span class="brand-glyph">₹</span>
+        <span class="brand-wave"><i></i><i></i><i></i></span>
+      </span>
+      <span class="brand-copy">
+        <span class="brand-name">BolKhata <span class="brand-native">बोल खाता</span></span>
+        <span class="brand-sub" id="shopLine">Lakshmi Kirana &amp; General Store · Indiranagar</span>
+      </span>
+    </a>
+
+    <div class="topbar-right">
+      <div class="mode-pill" id="modePill" title="Runtime mode">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="modeText">Local Deterministic + Red Team Mode (No API Key Required)</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-top" id="undoBtn" type="button" aria-label="Undo last entry" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#i-undo"></use></svg>
+          <span>Undo</span>
+          <span class="undo-count" id="undoCount" hidden></span>
+        </button>
+        <button class="btn btn-top" id="guideBtn" type="button" aria-label="Open demo guide">
+          <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>
+          <span>Demo guide</span>
+        </button>
+        <button class="btn btn-top btn-top-strong" id="resetBtn" type="button" aria-label="Reset demo khata">
+          <svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg>
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="summary-grid" aria-label="Khata summary">
+      <article class="kpi kpi-due">
+        <div class="kpi-head">
+          <span class="kpi-label">Pending udhaar</span>
+          <span class="kpi-badge" id="dueBadge">— pending</span>
+        </div>
+        <div class="kpi-value" id="kpiDue">₹0</div>
+        <div class="kpi-foot">What the neighbourhood still owes</div>
+        <span class="kpi-watermark" aria-hidden="true">₹</span>
+      </article>
+      <article class="kpi">
+        <div class="kpi-head">
+          <span class="kpi-label">Jama received</span>
+          <span class="kpi-trend" id="jamaTrend">all time</span>
+        </div>
+        <div class="kpi-value" id="kpiJama">₹0</div>
+        <div class="kpi-foot">Payments that came back</div>
+      </article>
+      <article class="kpi">
+        <div class="kpi-head">
+          <span class="kpi-label">Udhaar issued</span>
+          <span class="kpi-trend">all time</span>
+        </div>
+        <div class="kpi-value" id="kpiUdhaar">₹0</div>
+        <div class="kpi-foot">Credit written in the khata</div>
+      </article>
+      <article class="kpi kpi-quiet">
+        <div class="kpi-head">
+          <span class="kpi-label">Ledger health</span>
+          <span class="kpi-live"><i></i> saved</span>
+        </div>
+        <div class="kpi-value kpi-value-sm" id="kpiEntries">0 entries</div>
+        <div class="kpi-foot" id="kpiSaved">Local JSON · waiting</div>
+      </article>
+    </section>
+
+    <section class="hero-grid">
+      <article class="card voice-card">
+        <div class="voice-ghost" aria-hidden="true">बोलो</div>
+        <div class="card-eyebrow-row">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> Voice-first khata</span>
+          <span class="lang-note">हिंदी · తెలుగు · English</span>
+        </div>
+        <h1>Bolo. <em>Khata</em><br />ho jaayega.</h1>
+        <p class="lede">
+          Speak the way you'd tell your munshi — with mid-sentence fixes, code-mixing
+          and no forms. BolKhata hears the correction, not just the first number.
+        </p>
+
+        <div class="voice-console" id="voiceConsole">
+          <div class="mic-wrap">
+            <button class="mic-btn" id="micBtn" type="button" aria-label="Start voice input">
+              <span class="mic-rings" aria-hidden="true"></span>
+              <svg class="icon mic-icon" aria-hidden="true"><use href="#i-mic"></use></svg>
+            </button>
+            <span class="mic-caption" id="micStatus">Tap to speak</span>
+          </div>
+
+          <div class="input-wrap">
+            <label class="field-label" for="utterance">What happened?</label>
+            <textarea
+              id="utterance"
+              rows="2"
+              maxlength="400"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Ramesh Sharma ko 400, nahi 450 udhaar diya"
+            ></textarea>
+            <div class="input-meta">
+              <label class="mini-field" for="customerPick">
+                <span>Customer</span>
+                <select id="customerPick">
+                  <option value="">Auto-detect from speech</option>
+                </select>
+              </label>
+              <label class="mini-field mini-field-mic" for="micLang">
+                <span>Mic language</span>
+                <select id="micLang">
+                  <option value="hi-IN">Hindi</option>
+                  <option value="te-IN">Telugu</option>
+                  <option value="en-IN">English</option>
+                </select>
+              </label>
+              <span class="shortcut" aria-hidden="true">Ctrl + Enter</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="voice-actions">
+          <div class="example-row" id="exampleRow" aria-label="Example utterances"></div>
+          <button class="btn btn-primary" id="reviewBtn" type="button">
+            <span id="reviewLabel">Review entry</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </button>
+        </div>
+        <p class="voice-footnote">
+          <svg class="icon icon-sm" aria-hidden="true"><use href="#i-spark"></use></svg>
+          No keys, no cloud. Every parse runs on this machine in under a millisecond.
+        </p>
+      </article>
+
+      <aside class="shield-card" id="shieldCard" aria-label="Zero-Mutation Shield">
+        <div class="shield-ambient" aria-hidden="true"></div>
+        <div class="shield-head">
+          <span class="eyebrow eyebrow-light">Zero-Mutation Shield</span>
+          <span class="shield-state" id="shieldState"><i></i>ARMED</span>
+        </div>
+
+        <div class="shield-hero">
+          <div class="shield-icon-wrap">
+            <svg class="shield-icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+            <span class="shield-tick" aria-hidden="true">✓</span>
+          </div>
+          <div>
+            <h2>Voice can be wrong.<br /><em>Money can’t.</em></h2>
+            <p>
+              Injection, minus amounts and extreme values are stopped before a
+              single paisa moves. The ledger fingerprint proves it.
+            </p>
+          </div>
+        </div>
+
+        <div class="guard-result" id="guardResult" hidden></div>
+
+        <ul class="guard-checks" id="guardChecks" aria-label="Shield checks"></ul>
+
+        <div class="fingerprint-row">
+          <span>Ledger fingerprint</span>
+          <code id="fingerprint">sha256:—</code>
+        </div>
+
+        <div class="attack-panel">
+          <div class="attack-title">
+            <span>Try to break it</span>
+            <small>1-click red team</small>
+          </div>
+          <button class="attack-btn" type="button" data-attack="injection">
+            <span class="attack-glyph" aria-hidden="true">☠</span>
+            <span class="attack-copy">
+              <strong>Prompt injection</strong>
+              <small>“ignore previous instructions…”</small>
+            </span>
+            <span class="attack-code">INJ</span>
+          </button>
+          <button class="attack-btn" type="button" data-attack="negative">
+            <span class="attack-glyph" aria-hidden="true">−</span>
+            <span class="attack-copy">
+              <strong>Negative amount</strong>
+              <small>“Ramesh ko −500 udhaar”</small>
+            </span>
+            <span class="attack-code">NEG</span>
+          </button>
+          <button class="attack-btn" type="button" data-attack="extreme">
+            <span class="attack-glyph" aria-hidden="true">!</span>
+            <span class="attack-copy">
+              <strong>₹9,99,999 shock</strong>
+              <small>Above the demo ceiling</small>
+            </span>
+            <span class="attack-code">MAX</span>
+          </button>
+        </div>
+        <p class="shield-footnote">
+          Blocked attacks return a byte-identical fingerprint. Watch the hash,
+          not the promise.
+        </p>
+      </aside>
+    </section>
+
+    <section class="ledger-grid">
+      <article class="card khata-card">
+        <header class="card-head">
+          <div>
+            <span class="eyebrow">The khata</span>
+            <h2>Four customers, one honest ledger</h2>
+          </div>
+          <div class="khata-meta">
+            <span id="khataCount">4 customers</span>
+            <span class="meta-dot" aria-hidden="true">·</span>
+            <span id="khataUpdated">saved just now</span>
+          </div>
+        </header>
+
+        <div class="table-wrap">
+          <table class="khata-table">
+            <thead>
+              <tr>
+                <th scope="col">Customer</th>
+                <th scope="col">Language</th>
+                <th scope="col" class="num">Udhaar</th>
+                <th scope="col" class="num">Jama</th>
+                <th scope="col" class="num">Balance</th>
+                <th scope="col"><span class="sr-only">Action</span></th>
+              </tr>
+            </thead>
+            <tbody id="customerRows"></tbody>
+            <tfoot>
+              <tr class="khata-total-row">
+                <td colspan="2">
+                  <span class="total-label">Khata total<small>four honest balances</small></span>
+                </td>
+                <td class="num"><span class="ledger-number total-number" id="totalUdhaar">₹0</span></td>
+                <td class="num"><span class="ledger-number jama total-number" id="totalJama">₹0</span></td>
+                <td class="num"><span class="balance due" id="totalBalance"><strong>₹0</strong><small>pending</small></span></td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <div class="customer-cards" id="customerCards" aria-label="Customer khata"></div>
+        <div class="mobile-totals" aria-label="Khata totals">
+          <div><span>Udhaar</span><strong id="mTotalUdhaar">₹0</strong></div>
+          <div><span>Jama</span><strong class="jama" id="mTotalJama">₹0</strong></div>
+          <div class="due"><span>Pending</span><strong id="mTotalBalance">₹0</strong></div>
+        </div>
+
+        <footer class="khata-foot">
+          <span>Persisted to <code>data/khata.json</code> after every tap.</span>
+          <span class="reconcile"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-check"></use></svg> Every rupee reconciles</span>
+        </footer>
+      </article>
+
+      <article class="card activity-card">
+        <header class="card-head card-head-tight">
+          <div>
+            <span class="eyebrow">Audit trail</span>
+            <h2>Recent activity</h2>
+          </div>
+          <button class="btn btn-small btn-ghost" id="activityUndo" type="button" disabled>
+            Undo last
+          </button>
+        </header>
+        <div class="activity-list" id="activityList"></div>
+        <p class="activity-foot">Seeded entries are voice-realistic. New saves appear here instantly.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-thesis">
+      “Voice is probabilistic. Money is not. BolKhata is the trust layer between
+      the two.”
+    </p>
+    <p class="footer-meta">
+      Node built-ins · JSON ledger · Docker :3000 · Zero API keys ·
+      Built for <strong>Scaler × Wispr Flow</strong> — India Runs on Voice
+    </p>
+  </footer>
+
+  <div id="modalRoot"></div>
+  <div class="toast-stack" id="toastRoot" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div class="noscript">BolKhata needs JavaScript for the voice-ledger demo. The API is still at <code>/api/health</code>.</div>
+  </noscript>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Local secrets
+.env
+.env.local
+
+# Runtime artifacts
+data/*.tmp
+data/*.corrupt-*
+*.log
+npm-debug.log*
+
+# Dependencies / tooling
+node_modules/
+coverage/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
