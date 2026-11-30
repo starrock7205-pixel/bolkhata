@@ -1,0 +1,2002 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BolKhata — Pitch Deck</title>
+<style>
+  @font-face {
+    font-family: "Fraunces";
+    src: url("fonts/Fraunces-Variable.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Fraunces";
+    src: url("fonts/Fraunces-Italic-Variable.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Manrope";
+    src: url("fonts/Manrope-Variable.ttf") format("truetype");
+    font-weight: 200 800;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "IBM Plex Mono";
+    src: url("fonts/IBMPlexMono-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "IBM Plex Mono";
+    src: url("fonts/IBMPlexMono-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Noto Devanagari";
+    src: url("fonts/NotoSansDevanagari-Variable.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }
+  @font-face {
+    font-family: "Noto Telugu";
+    src: url("fonts/NotoSansTelugu-Variable.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: block;
+  }
+
+  :root {
+    --ivory: #FAF7F2;
+    --ink: #181C1A;
+    --terra: #D96B27;
+    --emerald: #1B7A56;
+    --crimson: #B83232;
+    --muted: #6A706A;
+    --soft: #434B45;
+    --rule: #DED5C7;
+    --cream: #F3ECE1;
+    --cream-2: #EDE4D6;
+    --terra-soft: #F7E4D5;
+    --emerald-soft: #E2EFE8;
+    --crimson-soft: #F4DEDC;
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Manrope", "Noto Sans", sans-serif;
+    --mono: "IBM Plex Mono", "DejaVu Sans Mono", monospace;
+    --dev: "Noto Devanagari", "Noto Sans Devanagari", sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { margin: 0; padding: 0; background: #D8D2C7; }
+  body {
+    margin: 0;
+    padding: 32px 0;
+    background: #D8D2C7;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 13px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .deck { width: 1280px; margin: 0 auto; }
+  .slide {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    padding: 38px 62px 50px;
+    overflow: hidden;
+    background: var(--ivory);
+    color: var(--ink);
+    page-break-after: always;
+    break-after: page;
+    break-inside: avoid;
+    box-shadow: 0 22px 70px rgba(24, 28, 26, .18);
+    margin-bottom: 26px;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; margin-bottom: 0; }
+  .slide::after {
+    content: "";
+    position: absolute;
+    top: 38px;
+    right: 24px;
+    width: 1px;
+    height: calc(100% - 88px);
+    background: linear-gradient(to bottom, var(--ink) 0 28px, var(--rule) 28px 100%);
+    opacity: .45;
+  }
+
+  p, h1, h2, h3, h4, ul { margin: 0; }
+  strong { font-weight: 750; }
+  .mono { font-family: var(--mono); font-variant-ligatures: none; }
+  .dev { font-family: var(--dev); }
+  .serif { font-family: var(--serif); }
+  .accent { color: var(--terra); }
+  .emerald { color: var(--emerald); }
+  .crimson { color: var(--crimson); }
+  .muted { color: var(--muted); }
+  .nowrap { white-space: nowrap; }
+
+  .rail {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    height: 20px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid var(--ink);
+    font-family: var(--mono);
+    font-size: 8.2px;
+    line-height: 1;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .rail-left, .rail-right { display: flex; align-items: center; gap: 12px; }
+  .rail-left { font-weight: 500; letter-spacing: .14em; }
+  .rail-mid {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--muted);
+    letter-spacing: .13em;
+  }
+  .rail-right { color: var(--muted); }
+  .mark {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: var(--terra);
+    margin-right: 1px;
+  }
+  .marker-line {
+    display: inline-block;
+    width: 21px;
+    height: 1px;
+    background: var(--terra);
+    margin-right: 8px;
+    vertical-align: 3px;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 9.2px;
+    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: .145em;
+    text-transform: uppercase;
+    color: var(--terra);
+  }
+  .eyebrow .idx { color: var(--muted); margin-right: 8px; }
+  .eyebrow.plain { color: var(--muted); }
+  .section-title {
+    font-family: var(--serif);
+    font-weight: 540;
+    font-variation-settings: "SOFT" 24, "WONK" 1;
+    font-size: 44px;
+    line-height: 1.02;
+    letter-spacing: -.045em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .section-title em { font-style: italic; font-weight: 480; color: var(--terra); }
+
+  .foot {
+    position: absolute;
+    left: 62px;
+    right: 62px;
+    bottom: 21px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 1px solid var(--rule);
+    padding-top: 8px;
+    font-family: var(--mono);
+    font-size: 7.7px;
+    line-height: 1.3;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .foot .folio { color: var(--ink); font-weight: 500; }
+  .foot .thesis { color: var(--soft); }
+  .dot-sep { color: var(--terra); margin: 0 6px; }
+
+  .divider { height: 1px; background: var(--rule); }
+
+  /* ---------------- Cover ---------------- */
+  .cover { padding-top: 35px; }
+  .cover .rail { border-bottom-color: var(--ink); }
+  .cover-grid {
+    display: grid;
+    grid-template-columns: 660px 1fr;
+    gap: 46px;
+    height: 570px;
+    padding-top: 45px;
+  }
+  .cover-copy { position: relative; display: flex; flex-direction: column; }
+  .cover-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+  .cover-eyebrow .eyebrow { margin: 0; }
+  .wordmark {
+    font-family: var(--serif);
+    font-weight: 530;
+    font-variation-settings: "SOFT" 38, "WONK" 1;
+    font-size: 122px;
+    line-height: .83;
+    letter-spacing: -.075em;
+    color: var(--ink);
+    margin-left: -7px;
+  }
+  .wordmark .period { color: var(--terra); }
+  .wordmark-sub {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-top: 10px;
+    margin-bottom: 25px;
+  }
+  .wordmark-sub .dev {
+    font-family: var(--dev);
+    font-size: 17px;
+    line-height: 1.2;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: .02em;
+  }
+  .wordmark-sub .caption {
+    font-family: var(--mono);
+    font-size: 8.5px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--terra);
+  }
+  .cover-title {
+    max-width: 590px;
+    font-family: var(--sans);
+    font-weight: 750;
+    font-size: 23px;
+    line-height: 1.2;
+    letter-spacing: -.022em;
+    color: var(--ink);
+  }
+  .cover-title .plus { color: var(--terra); padding: 0 3px; font-weight: 600; }
+  .cover-sub {
+    max-width: 598px;
+    margin-top: 13px;
+    font-size: 11.3px;
+    line-height: 1.62;
+    letter-spacing: -.005em;
+    color: var(--soft);
+  }
+  .cover-sub strong { color: var(--ink); }
+  .cover-rule { width: 598px; height: 1px; background: var(--rule); margin-top: 19px; }
+  .cover-thesis {
+    margin-top: 15px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 450;
+    font-size: 21px;
+    line-height: 1.2;
+    letter-spacing: -.022em;
+    color: var(--emerald);
+  }
+  .cover-thesis .money { color: var(--ink); font-style: normal; font-weight: 580; }
+  .cover-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid var(--ink);
+  }
+  .cmetric { padding-right: 12px; border-right: 1px solid var(--rule); }
+  .cmetric:not(:first-child) { padding-left: 13px; }
+  .cmetric:last-child { border-right: 0; }
+  .cmetric b {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 550;
+    font-size: 26px;
+    line-height: .95;
+    letter-spacing: -.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--emerald);
+  }
+  .cmetric span {
+    display: block;
+    margin-top: 7px;
+    font-family: var(--mono);
+    font-size: 7.2px;
+    line-height: 1.25;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .proof-panel {
+    margin-top: 1px;
+    padding: 21px 22px 18px;
+    border: 1px solid var(--ink);
+    background: var(--cream);
+    position: relative;
+  }
+  .proof-panel::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0;
+    width: 62px; height: 4px;
+    background: var(--terra);
+  }
+  .panel-kicker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 8.2px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+  }
+  .live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--emerald);
+  }
+  .live i {
+    display: inline-block;
+    width: 6px; height: 6px;
+    background: var(--emerald);
+    border-radius: 50%;
+  }
+  .proof-list { margin-top: 17px; }
+  .proof-item { padding: 10px 0 11px; border-top: 1px solid var(--rule); }
+  .proof-item:last-of-type { border-bottom: 1px solid var(--rule); }
+  .proof-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 7.5px;
+    line-height: 1.3;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .proof-label .arrow { color: var(--terra); }
+  .proof-url {
+    margin-top: 4px;
+    font-family: var(--mono);
+    font-size: 10.1px;
+    line-height: 1.45;
+    letter-spacing: -.01em;
+    color: var(--emerald);
+    overflow-wrap: anywhere;
+  }
+  .boot-box {
+    margin-top: 15px;
+    padding: 12px 13px 11px;
+    background: var(--emerald);
+    color: var(--ivory);
+  }
+  .boot-label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 7.2px;
+    line-height: 1.2;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    opacity: .72;
+  }
+  .boot-code {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.3;
+    letter-spacing: -.02em;
+    font-weight: 500;
+  }
+  .boot-local {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 9px;
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-size: 8.4px;
+    line-height: 1.4;
+    letter-spacing: .01em;
+    color: #C8E8D8;
+  }
+  .boot-local .bullet { color: #F0A57B; }
+  .proof-foot {
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 7.2px;
+    line-height: 1.4;
+    letter-spacing: .04em;
+    color: var(--muted);
+  }
+  .verify-block {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+  }
+  .verify-head {
+    font-family: var(--mono);
+    font-size: 7.2px;
+    line-height: 1.2;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--emerald);
+  }
+  .verify-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px 14px;
+    margin-top: 8px;
+  }
+  .verify-item {
+    padding-top: 6px;
+    border-top: 1px solid var(--rule);
+    font-size: 9.2px;
+    line-height: 1.35;
+    color: var(--soft);
+  }
+  .verify-item b {
+    display: block;
+    margin-bottom: 1px;
+    font-family: var(--mono);
+    font-size: 6.8px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--terra);
+  }
+
+  /* ---------------- Problem ---------------- */
+  .problem-top {
+    display: grid;
+    grid-template-columns: 500px 1fr;
+    gap: 48px;
+    padding-top: 30px;
+  }
+  .problem-left .section-title { margin-top: 10px; max-width: 460px; }
+  .lead-copy {
+    margin-top: 17px;
+    max-width: 460px;
+    font-size: 12.2px;
+    line-height: 1.68;
+    color: var(--soft);
+  }
+  .lead-copy strong { color: var(--ink); }
+  .quote-card {
+    margin-top: 19px;
+    padding: 13px 15px 12px;
+    border-left: 3px solid var(--terra);
+    background: var(--terra-soft);
+  }
+  .quote-label {
+    font-family: var(--mono);
+    font-size: 7.3px;
+    line-height: 1.2;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--terra);
+  }
+  .quote-line {
+    margin-top: 6px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.34;
+    letter-spacing: -.02em;
+    color: var(--ink);
+  }
+  .quote-line + .quote-line { margin-top: 2px; }
+  .quote-note {
+    margin-top: 7px;
+    font-family: var(--mono);
+    font-size: 7.2px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .fail-head { margin-top: 2px; }
+  .fail-intro {
+    margin-top: 6px;
+    font-size: 11.6px;
+    line-height: 1.55;
+    color: var(--soft);
+  }
+  .fail-list { margin-top: 16px; border-top: 1px solid var(--ink); }
+  .fail-row {
+    display: grid;
+    grid-template-columns: 31px 160px 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 12px 0 13px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .fail-num {
+    font-family: var(--mono);
+    font-size: 8.4px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: .04em;
+    color: var(--crimson);
+  }
+  .fail-name {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 760;
+    line-height: 1.35;
+    letter-spacing: -.01em;
+    color: var(--ink);
+  }
+  .fail-copy {
+    font-size: 11.2px;
+    line-height: 1.5;
+    color: var(--soft);
+  }
+  .solution-band {
+    position: absolute;
+    left: 62px;
+    right: 62px;
+    bottom: 73px;
+    padding: 17px 19px 16px;
+    background: var(--cream);
+    border-top: 1px solid var(--ink);
+  }
+  .solution-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 11px;
+  }
+  .solution-head .eyebrow { color: var(--emerald); }
+  .solution-head .mini {
+    font-family: var(--mono);
+    font-size: 7.4px;
+    line-height: 1.2;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .solutions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .solution {
+    position: relative;
+    padding-left: 16px;
+    border-left: 2px solid var(--emerald);
+  }
+  .solution:nth-child(2) { border-left-color: var(--crimson); }
+  .solution:nth-child(3) { border-left-color: var(--terra); }
+  .solution h3 {
+    font-family: var(--sans);
+    font-size: 12.2px;
+    font-weight: 780;
+    line-height: 1.25;
+    letter-spacing: -.012em;
+  }
+  .solution p {
+    margin-top: 5px;
+    font-size: 10.2px;
+    line-height: 1.48;
+    color: var(--soft);
+  }
+  .solution .micro-tag {
+    display: block;
+    margin-bottom: 4px;
+    font-family: var(--mono);
+    font-size: 7.1px;
+    line-height: 1.2;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ---------------- Proof ---------------- */
+  .proof-title-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+    padding-top: 25px;
+  }
+  .proof-title-row .section-title { max-width: 680px; margin-top: 8px; }
+  .proof-context {
+    max-width: 276px;
+    padding-bottom: 4px;
+    font-size: 10.4px;
+    line-height: 1.55;
+    color: var(--soft);
+    text-align: right;
+  }
+  .proof-context strong { color: var(--ink); }
+  .metric-ribbon {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 18px;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  .metric-cell {
+    padding: 10px 15px 11px;
+    border-right: 1px solid var(--rule);
+  }
+  .metric-cell:first-child { padding-left: 0; }
+  .metric-cell:last-child { border-right: 0; }
+  .metric-cell b {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 550;
+    font-size: 32px;
+    line-height: 1;
+    letter-spacing: -.045em;
+    font-variant-numeric: tabular-nums;
+    color: var(--emerald);
+  }
+  .metric-cell b.red { color: var(--crimson); }
+  .metric-cell span {
+    display: block;
+    margin-top: 5px;
+    font-family: var(--mono);
+    font-size: 7.6px;
+    line-height: 1.3;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .proof-grid {
+    display: grid;
+    grid-template-columns: 665px 1fr;
+    gap: 36px;
+    margin-top: 17px;
+  }
+  .test-table { border-top: 1px solid var(--ink); }
+  .test-head, .test-row {
+    display: grid;
+    grid-template-columns: 153px 1fr 55px;
+    gap: 13px;
+    align-items: center;
+  }
+  .test-head {
+    padding: 7px 0 6px;
+    font-family: var(--mono);
+    font-size: 7.2px;
+    line-height: 1.2;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--rule);
+  }
+  .test-row {
+    min-height: 34px;
+    padding: 7px 0 7px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .endpoint {
+    font-family: var(--mono);
+    font-size: 9.2px;
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -.01em;
+    color: var(--ink);
+  }
+  .test-what {
+    font-size: 10.2px;
+    line-height: 1.32;
+    color: var(--soft);
+  }
+  .test-what strong { color: var(--ink); }
+  .pass {
+    font-family: var(--mono);
+    font-size: 7.2px;
+    line-height: 1.2;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--emerald);
+    white-space: nowrap;
+  }
+  .pass::before {
+    content: "";
+    display: inline-block;
+    width: 5px; height: 5px;
+    margin-right: 5px;
+    background: var(--emerald);
+    vertical-align: 1px;
+  }
+  .table-note {
+    margin-top: 9px;
+    font-family: var(--mono);
+    font-size: 7.3px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .table-note strong { color: var(--emerald); font-weight: 500; }
+  .side-stack { display: flex; flex-direction: column; gap: 13px; }
+  .terminal {
+    padding: 13px 15px 12px;
+    background: var(--emerald);
+    color: #F4FBF7;
+    position: relative;
+  }
+  .terminal::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--terra);
+  }
+  .terminal-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 7.1px;
+    line-height: 1.2;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #BCE0CE;
+  }
+  .terminal-code {
+    margin-top: 9px;
+    font-family: var(--mono);
+    font-size: 8.7px;
+    line-height: 1.55;
+    letter-spacing: -.015em;
+    color: #F4FBF7;
+    white-space: pre-wrap;
+  }
+  .terminal-code .k { color: #9DE1C2; }
+  .terminal-code .v { color: #F5B487; }
+  .terminal-code .g { color: #AFE4C9; }
+  .seed-line {
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px solid rgba(250, 247, 242, .2);
+    font-family: var(--mono);
+    font-size: 7.6px;
+    line-height: 1.45;
+    color: #D3EBDD;
+  }
+  .docker-card {
+    padding: 12px 15px 11px;
+    border: 1px solid var(--ink);
+    background: var(--cream);
+  }
+  .docker-card .eyebrow { color: var(--terra); }
+  .docker-command {
+    margin-top: 7px;
+    font-family: var(--mono);
+    font-size: 11.6px;
+    line-height: 1.3;
+    font-weight: 500;
+    letter-spacing: -.025em;
+    color: var(--ink);
+  }
+  .docker-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 11px;
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-size: 7.3px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .docker-meta .tick { color: var(--emerald); }
+  .docker-meta .ports {
+    color: var(--ink);
+    background: var(--emerald-soft);
+    padding: 1px 4px;
+  }
+  .proof-bottom {
+    position: absolute;
+    left: 62px;
+    right: 62px;
+    bottom: 65px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    padding-top: 9px;
+    border-top: 1px solid var(--ink);
+  }
+  .proof-bottom-item {
+    padding-right: 13px;
+    border-right: 1px solid var(--rule);
+  }
+  .proof-bottom-item:last-child { border-right: 0; padding-right: 0; }
+  .proof-bottom-item b {
+    display: block;
+    font-family: var(--mono);
+    font-size: 7px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--emerald);
+  }
+  .proof-bottom-item span {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--sans);
+    font-size: 10.5px;
+    line-height: 1.35;
+    color: var(--soft);
+  }
+
+  /* ---------------- Market ---------------- */
+  .market-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    padding-top: 24px;
+  }
+  .market-head .section-title { max-width: 755px; margin-top: 8px; }
+  .market-head .head-note {
+    max-width: 265px;
+    padding-bottom: 5px;
+    font-family: var(--mono);
+    font-size: 8px;
+    line-height: 1.5;
+    letter-spacing: .03em;
+    color: var(--muted);
+    text-align: right;
+  }
+  .market-grid {
+    display: grid;
+    grid-template-columns: 392px 1fr;
+    gap: 44px;
+    margin-top: 20px;
+  }
+  .audience { border-top: 1px solid var(--ink); }
+  .audience-row {
+    display: grid;
+    grid-template-columns: 25px 1fr;
+    gap: 10px;
+    padding: 9px 0 10px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .audience-num {
+    font-family: var(--mono);
+    font-size: 7.4px;
+    line-height: 1.5;
+    color: var(--terra);
+  }
+  .audience-row h3 {
+    font-family: var(--sans);
+    font-size: 11.7px;
+    font-weight: 750;
+    line-height: 1.3;
+    letter-spacing: -.01em;
+  }
+  .audience-row p {
+    margin-top: 2px;
+    font-size: 9.6px;
+    line-height: 1.45;
+    color: var(--soft);
+  }
+  .tier-note {
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 7.6px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .tier-note strong { color: var(--ink); font-weight: 500; }
+  .beachhead {
+    margin-top: 16px;
+    padding: 12px 13px;
+    background: var(--terra-soft);
+    border-left: 3px solid var(--terra);
+  }
+  .beachhead .micro-tag {
+    font-family: var(--mono);
+    font-size: 7.2px;
+    line-height: 1.2;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--terra);
+  }
+  .place-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-size: 7.7px;
+    line-height: 1.45;
+    color: var(--soft);
+  }
+  .place { padding: 2px 5px; border: 1px solid #E5BBA0; color: #7D3B1D; }
+  .market-rows { border-top: 1px solid var(--ink); }
+  .market-row {
+    display: grid;
+    grid-template-columns: 53px 152px 1fr;
+    gap: 13px;
+    align-items: start;
+    padding: 14px 0 15px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .market-code {
+    padding-top: 4px;
+    font-family: var(--mono);
+    font-size: 8px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: .1em;
+    color: var(--emerald);
+  }
+  .market-row:nth-child(2) .market-code { color: var(--terra); }
+  .market-row:nth-child(3) .market-code { color: var(--crimson); }
+  .market-num {
+    font-family: var(--serif);
+    font-weight: 550;
+    font-size: 38px;
+    line-height: .95;
+    letter-spacing: -.055em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .market-num small {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--mono);
+    font-size: 7px;
+    line-height: 1.2;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .market-copy {
+    font-size: 10.2px;
+    line-height: 1.48;
+    color: var(--soft);
+  }
+  .market-copy strong { color: var(--ink); }
+  .market-source {
+    margin-top: 7px;
+    font-family: var(--mono);
+    font-size: 7px;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .market-bottom {
+    position: absolute;
+    left: 62px;
+    right: 62px;
+    bottom: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 9px;
+    border-top: 1px solid var(--ink);
+  }
+  .why-now {
+    font-family: var(--mono);
+    font-size: 7.8px;
+    line-height: 1.5;
+    letter-spacing: .02em;
+    color: var(--soft);
+    max-width: 720px;
+  }
+  .why-now strong { color: var(--ink); font-weight: 500; }
+  .som-target {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 7.4px;
+    line-height: 1.3;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--crimson);
+    white-space: nowrap;
+  }
+  .som-target strong {
+    font-family: var(--serif);
+    font-size: 21px;
+    font-weight: 560;
+    letter-spacing: -.04em;
+    text-transform: none;
+  }
+
+  /* ---------------- Dependencies ---------------- */
+  .dependencies-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    padding-top: 24px;
+  }
+  .dependencies-head .section-title { max-width: 740px; margin-top: 8px; }
+  .zero-cost {
+    padding-bottom: 3px;
+    text-align: right;
+  }
+  .zero-cost b {
+    display: block;
+    font-family: var(--serif);
+    font-size: 39px;
+    font-weight: 560;
+    line-height: .9;
+    letter-spacing: -.05em;
+    color: var(--emerald);
+  }
+  .zero-cost span {
+    display: block;
+    margin-top: 6px;
+    font-family: var(--mono);
+    font-size: 7.2px;
+    line-height: 1.3;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .dep-grid {
+    display: grid;
+    grid-template-columns: 660px 1fr;
+    gap: 40px;
+    margin-top: 18px;
+  }
+  .dep-table { border-top: 1px solid var(--ink); }
+  .dep-head, .dep-row {
+    display: grid;
+    grid-template-columns: 91px 1fr 1fr;
+    gap: 13px;
+    align-items: start;
+  }
+  .dep-head {
+    padding: 7px 0 6px;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 6.9px;
+    line-height: 1.2;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .dep-row {
+    min-height: 52px;
+    padding: 8px 0 9px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .dep-layer {
+    font-family: var(--mono);
+    font-size: 7.8px;
+    line-height: 1.35;
+    font-weight: 500;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .dep-layer .dot {
+    display: inline-block;
+    width: 5px; height: 5px;
+    margin-right: 5px;
+    vertical-align: 1px;
+    background: var(--emerald);
+  }
+  .dep-row:nth-child(2) .dep-layer .dot { background: var(--terra); }
+  .dep-row:nth-child(3) .dep-layer .dot { background: var(--crimson); }
+  .dep-row:nth-child(4) .dep-layer .dot { background: var(--emerald); }
+  .dep-copy {
+    font-size: 9.5px;
+    line-height: 1.42;
+    color: var(--soft);
+  }
+  .dep-copy strong { color: var(--ink); }
+  .dep-fail { color: var(--emerald); }
+  .env-note {
+    margin-top: 8px;
+    font-family: var(--mono);
+    font-size: 6.9px;
+    line-height: 1.45;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .cost-card {
+    padding: 13px 15px 12px;
+    background: var(--crimson-soft);
+    border-top: 3px solid var(--crimson);
+  }
+  .cost-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-family: var(--mono);
+    font-size: 7px;
+    line-height: 1.3;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--crimson);
+  }
+  .cost-equation {
+    margin-top: 8px;
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -.015em;
+    color: var(--ink);
+  }
+  .cost-equation .bad { color: var(--crimson); }
+  .cost-bars { margin-top: 9px; }
+  .cost-bar {
+    display: grid;
+    grid-template-columns: 93px 1fr 65px;
+    gap: 8px;
+    align-items: center;
+    margin-top: 5px;
+    font-family: var(--mono);
+    font-size: 6.7px;
+    line-height: 1.2;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .bar-track { height: 6px; background: rgba(184, 50, 50, .14); }
+  .bar-fill { height: 6px; width: 100%; background: var(--crimson); }
+  .bar-fill.green { width: 4%; background: var(--emerald); }
+  .bar-value { text-align: right; color: var(--ink); }
+  .cost-note {
+    margin-top: 8px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(184, 50, 50, .2);
+    font-family: var(--mono);
+    font-size: 6.6px;
+    line-height: 1.45;
+    color: #85564B;
+  }
+  .failover {
+    margin-top: 12px;
+    padding: 12px 13px;
+    border: 1px solid var(--ink);
+    background: var(--emerald);
+    color: var(--ivory);
+  }
+  .failover .micro-tag {
+    font-family: var(--mono);
+    font-size: 6.8px;
+    line-height: 1.2;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #B9DECA;
+  }
+  .scenario-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 7px;
+  }
+  .scenario {
+    padding: 2px 5px;
+    border: 1px solid rgba(250, 247, 242, .3);
+    font-family: var(--mono);
+    font-size: 6.8px;
+    line-height: 1.25;
+    color: #E7F5EC;
+  }
+  .failover-flow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    font-family: var(--mono);
+    font-size: 7.2px;
+    line-height: 1.35;
+    color: #D6EEE0;
+  }
+  .failover-flow strong { color: var(--ivory); font-weight: 500; }
+  .failover .final {
+    margin-top: 7px;
+    font-family: var(--serif);
+    font-size: 14px;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    color: var(--ivory);
+  }
+  .dependencies-bottom {
+    position: absolute;
+    left: 62px;
+    right: 62px;
+    bottom: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 9px;
+    border-top: 1px solid var(--ink);
+  }
+  .guarantee {
+    max-width: 760px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16.5px;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+    color: var(--ink);
+  }
+  .guarantee .green { color: var(--emerald); font-style: normal; font-weight: 570; }
+  .guarantee small {
+    display: block;
+    margin-top: 3px;
+    font-family: var(--mono);
+    font-style: normal;
+    font-size: 7.1px;
+    line-height: 1.4;
+    letter-spacing: .03em;
+    color: var(--muted);
+  }
+  .bottom-tag {
+    font-family: var(--mono);
+    font-size: 7px;
+    line-height: 1.4;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--emerald);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .local-path {
+    position: absolute;
+    left: 62px;
+    right: 62px;
+    bottom: 176px;
+    padding-top: 9px;
+    border-top: 1px solid var(--ink);
+  }
+  .local-path-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 7px;
+    font-family: var(--mono);
+    font-size: 7px;
+    line-height: 1.3;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .local-path-head strong { color: var(--emerald); font-weight: 500; }
+  .path-strip {
+    display: grid;
+    grid-template-columns: 1fr 12px 1fr 12px 1fr 12px 1fr 12px 1fr;
+    gap: 5px;
+    align-items: center;
+  }
+  .path-step {
+    padding: 5px 7px 6px;
+    background: var(--cream);
+    border-top: 2px solid var(--emerald);
+  }
+  .path-step:nth-child(3) { border-top-color: var(--terra); }
+  .path-step:nth-child(5) { border-top-color: var(--crimson); }
+  .path-step:nth-child(7) { border-top-color: var(--emerald); }
+  .path-step:nth-child(9) { border-top-color: var(--terra); }
+  .path-step b {
+    display: block;
+    font-family: var(--sans);
+    font-size: 8.6px;
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+    color: var(--ink);
+  }
+  .path-step span {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--mono);
+    font-size: 6.3px;
+    line-height: 1.3;
+    color: var(--muted);
+  }
+  .path-arrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    line-height: 1;
+    text-align: center;
+    color: var(--terra);
+  }
+
+  /* ---------------- Launch ---------------- */
+  .launch-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    padding-top: 25px;
+  }
+  .launch-head .section-title { max-width: 790px; margin-top: 8px; }
+  .launch-head .head-note {
+    max-width: 250px;
+    padding-bottom: 5px;
+    font-family: var(--mono);
+    font-size: 7.9px;
+    line-height: 1.5;
+    letter-spacing: .02em;
+    color: var(--muted);
+    text-align: right;
+  }
+  .phase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-top: 22px;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+  .phase {
+    min-height: 235px;
+    padding: 14px 22px 15px 0;
+    border-right: 1px solid var(--rule);
+  }
+  .phase:not(:first-child) { padding-left: 22px; }
+  .phase:last-child { border-right: 0; padding-right: 0; }
+  .phase-meta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 7.2px;
+    line-height: 1.3;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .phase-meta .num { color: var(--terra); font-weight: 500; }
+  .phase h3 {
+    margin-top: 14px;
+    font-family: var(--serif);
+    font-weight: 540;
+    font-size: 24px;
+    line-height: 1.08;
+    letter-spacing: -.035em;
+    color: var(--ink);
+  }
+  .phase h3 em { color: var(--terra); font-style: italic; font-weight: 460; }
+  .phase p {
+    margin-top: 8px;
+    font-size: 9.9px;
+    line-height: 1.55;
+    color: var(--soft);
+  }
+  .phase p strong { color: var(--ink); }
+  .phase-list {
+    margin: 9px 0 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--mono);
+    font-size: 6.9px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .phase-list li { position: relative; padding-left: 10px; }
+  .phase-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: .55em;
+    width: 4px; height: 4px;
+    background: var(--terra);
+  }
+  .phase:nth-child(2) .phase-list li::before { background: var(--emerald); }
+  .phase:nth-child(3) .phase-list li::before { background: var(--emerald); }
+  .phase-chip {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 3px 6px;
+    border: 1px solid var(--rule);
+    font-family: var(--mono);
+    font-size: 6.8px;
+    line-height: 1.3;
+    letter-spacing: .02em;
+    color: var(--emerald);
+    background: var(--emerald-soft);
+  }
+  .flywheel {
+    position: absolute;
+    left: 62px;
+    right: 62px;
+    bottom: 71px;
+    padding-top: 11px;
+    border-top: 1px solid var(--ink);
+  }
+  .flywheel-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 9px;
+  }
+  .flywheel-head .eyebrow { color: var(--emerald); }
+  .flywheel-head .target {
+    font-family: var(--mono);
+    font-size: 7.4px;
+    line-height: 1.3;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .flywheel-head .target strong {
+    color: var(--crimson);
+    font-weight: 500;
+  }
+  .loop {
+    display: grid;
+    grid-template-columns: 1fr 18px 1fr 18px 1fr 18px 1fr 18px 1fr;
+    gap: 6px;
+    align-items: center;
+  }
+  .loop-step {
+    min-height: 42px;
+    padding: 7px 8px;
+    background: var(--cream);
+    border-top: 2px solid var(--terra);
+  }
+  .loop-step:nth-child(3) { border-top-color: var(--emerald); }
+  .loop-step:nth-child(5) { border-top-color: var(--emerald); }
+  .loop-step:nth-child(7) { border-top-color: var(--terra); }
+  .loop-step:nth-child(9) { border-top-color: var(--crimson); }
+  .loop-step b {
+    display: block;
+    font-family: var(--sans);
+    font-size: 9.4px;
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+  }
+  .loop-step span {
+    display: block;
+    margin-top: 2px;
+    font-family: var(--mono);
+    font-size: 6.5px;
+    line-height: 1.3;
+    color: var(--muted);
+  }
+  .loop-arrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1;
+    color: var(--terra);
+    text-align: center;
+  }
+  .launch-close {
+    position: absolute;
+    left: 62px;
+    right: 62px;
+    bottom: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 7px;
+    line-height: 1.3;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .launch-close strong { color: var(--ink); font-weight: 500; }
+
+  @media print {
+    @page { size: 13.333333in 7.5in; margin: 0; }
+    html, body { width: 1280px; margin: 0; padding: 0; background: var(--ivory); }
+    body { padding: 0; }
+    .deck { width: 1280px; margin: 0; }
+    .slide {
+      margin: 0;
+      box-shadow: none;
+      page-break-after: always;
+      break-after: page;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+  }
+</style>
+</head>
+<body>
+<main class="deck">
+
+  <!-- 1 · COVER -->
+  <section class="slide cover" id="slide-1">
+    <div class="rail">
+      <div class="rail-left"><span class="mark"></span> BOLKHATA <span class="dot-sep">/</span> ROUND 2</div>
+      <div class="rail-mid">SCALER × WISPR FLOW · INDIA RUNS ON VOICE</div>
+      <div class="rail-right">SUBMISSION DECK <span class="dot-sep">·</span> 2026</div>
+    </div>
+
+    <div class="cover-grid">
+      <div class="cover-copy">
+        <div class="cover-eyebrow">
+          <span class="eyebrow"><span class="marker-line"></span>Voice-first ledger for Bharat</span>
+        </div>
+        <h1 class="wordmark">BolKhata<span class="period">.</span></h1>
+        <div class="wordmark-sub">
+          <span class="dev">बोल खाता</span>
+          <span class="caption">A kirana ledger that hears you</span>
+        </div>
+        <p class="cover-title">Voice-First Kirana Khata <span class="plus">+</span> AI Red Team Guard</p>
+        <p class="cover-sub">Built for Bharat's <strong>13M Kirana Stores</strong> <span class="dot-sep">•</span> Zero-Key Local Engine <span class="dot-sep">•</span> Built for Scaler x Wispr Flow Hackathon</p>
+        <div class="cover-rule"></div>
+        <p class="cover-thesis">Voice is probabilistic. <span class="money">Money is not.</span></p>
+
+        <div class="cover-metrics">
+          <div class="cmetric"><b>44/44</b><span>API checks</span></div>
+          <div class="cmetric"><b>41/41</b><span>E2E checks</span></div>
+          <div class="cmetric"><b>0</b><span>API keys</span></div>
+          <div class="cmetric"><b>₹0</b><span>Core marginal cost</span></div>
+        </div>
+      </div>
+
+      <aside class="proof-panel" aria-label="Live proof and links">
+        <div class="panel-kicker"><span>Proof of execution</span><span class="live"><i></i>LIVE</span></div>
+        <div class="proof-list">
+          <div class="proof-item">
+            <div class="proof-label"><span>GitHub Repository</span><span class="arrow">↗</span></div>
+            <div class="proof-url">https://github.com/starrock7205-pixel/bolkhata</div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-label"><span>Project Showcase Page</span><span class="arrow">↗</span></div>
+            <div class="proof-url">https://starrock7205-pixel.github.io/bolkhata/</div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-label"><span>Live App (Temporary Tunnel)</span><span class="arrow">↗</span></div>
+            <div class="proof-url">https://pdf-crew-exports-knowledge.trycloudflare.com</div>
+          </div>
+        </div>
+        <div class="boot-box">
+          <span class="boot-label">Permanent 1-command startup</span>
+          <span class="boot-code">docker compose up --build</span>
+          <span class="boot-local"><span>http://localhost:3000</span><span class="bullet">·</span><span>Zero API keys required</span></span>
+        </div>
+        <div class="proof-foot">Tested on localhost and the public live URL. Temporary tunnel for demo; Docker for permanence.</div>
+      </aside>
+    </div>
+
+    <div class="foot">
+      <span class="thesis">VOICE IS PROBABILISTIC. MONEY IS NOT.</span>
+      <span>BUILT IN INDIA <span class="dot-sep">·</span> FOR INDIA'S KIRANA COUNTERS</span>
+      <span class="folio">01 / 06</span>
+    </div>
+  </section>
+
+  <!-- 2 · PROBLEM & SOLUTION -->
+  <section class="slide" id="slide-2">
+    <div class="rail">
+      <div class="rail-left"><span class="mark"></span> BOLKHATA <span class="dot-sep">/</span> THE CASE</div>
+      <div class="rail-mid">PROBLEM &amp; SOLUTION</div>
+      <div class="rail-right">02 / 06</div>
+    </div>
+
+    <div class="problem-top">
+      <div class="problem-left">
+        <div class="eyebrow"><span class="idx">01</span> WHO HAS THE PROBLEM</div>
+        <h2 class="section-title">A queue at the counter. A ledger in the head.</h2>
+        <p class="lead-copy">Neighborhood Indian kirana shopkeepers and small merchants manage <strong>dozens of daily informal credit (udhaar) and repayment (jama) entries</strong> during rush hours. The ledger must keep up with the conversation, not the other way around.</p>
+        <div class="quote-card">
+          <div class="quote-label">How they actually speak</div>
+          <p class="quote-line">“Ramesh ko 400… nahi 450 likho.”</p>
+          <p class="quote-line">“Venkat ki 400 kaadu, 450 raayi.”</p>
+          <div class="quote-note">SAME INTENT · TWO LANGUAGES · ONE FINAL AMOUNT</div>
+        </div>
+      </div>
+
+      <div class="problem-right">
+        <div class="eyebrow crimson"><span class="idx">02</span> WHY EXISTING TOOLS FAIL</div>
+        <div class="fail-list">
+          <div class="fail-row">
+            <span class="fail-num">01</span>
+            <span class="fail-name">Paper notebooks</span>
+            <span class="fail-copy">Get lost, miscalculated or disputed at month-end. Memory and trust carry the risk.</span>
+          </div>
+          <div class="fail-row">
+            <span class="fail-num">02</span>
+            <span class="fail-name">Typing forms</span>
+            <span class="fail-copy">Too slow while serving a queue. The customer is waiting; the form is not.</span>
+          </div>
+          <div class="fail-row">
+            <span class="fail-num">03</span>
+            <span class="fail-name">Naive voice wrappers</span>
+            <span class="fail-copy">Break on mid-sentence corrections, prompt injection, negative amounts and accidental extreme spikes.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="solution-band">
+      <div class="solution-head">
+        <span class="eyebrow">HOW BOLKHATA SOLVES IT</span>
+        <span class="mini">Three product decisions / one trust layer</span>
+      </div>
+      <div class="solutions">
+        <div class="solution">
+          <span class="micro-tag">01 · Voice counter</span>
+          <h3>Trilingual Voice Counter</h3>
+          <p><strong>English, Hindi, Telugu.</strong> Speaks naturally, resolves mid-sentence corrections automatically to the final amount, and enforces a 1-tap confirmation gate + instant Undo.</p>
+        </div>
+        <div class="solution">
+          <span class="micro-tag">02 · Security</span>
+          <h3>AI Red Team Zero-Mutation Shield</h3>
+          <p>Blocks prompt injections, balance-wipe attempts, negative amounts and extreme numeric spikes <strong>before touching customer balances.</strong></p>
+        </div>
+        <div class="solution">
+          <span class="micro-tag">03 · Collection</span>
+          <h3>Polite WhatsApp Khata Reminders</h3>
+          <p>Generates warm, relationship-preserving payment reminders suited to Indian neighborhood trust — in the customer's language.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span class="thesis">VOICE IS PROBABILISTIC. MONEY IS NOT.</span>
+      <span>THE INTERFACE IS A CONVERSATION <span class="dot-sep">·</span> THE LEDGER IS A CONTRACT</span>
+      <span class="folio">02 / 06</span>
+    </div>
+  </section>
+
+  <!-- 3 · PROOF -->
+  <section class="slide" id="slide-3">
+    <div class="rail">
+      <div class="rail-left"><span class="mark"></span> BOLKHATA <span class="dot-sep">/</span> PROOF</div>
+      <div class="rail-mid">LIVE PROTOTYPE VERIFICATION</div>
+      <div class="rail-right">03 / 06</div>
+    </div>
+
+    <div class="proof-title-row">
+      <div>
+        <div class="eyebrow"><span class="idx">03</span> ENGINEERING PROOF</div>
+        <h2 class="section-title">The build is the argument.</h2>
+      </div>
+      <p class="proof-context"><strong>Tested in public.</strong> The same deterministic core behind the live tunnel is in the Docker setup — and it does not need an API key to work.</p>
+    </div>
+
+    <div class="metric-ribbon">
+      <div class="metric-cell"><b>44 / 44</b><span>Backend REST API checks passed</span></div>
+      <div class="metric-cell"><b>41 / 41</b><span>Chromium E2E checks · local + live URL</span></div>
+      <div class="metric-cell"><b>0</b><span>API keys required at startup</span></div>
+      <div class="metric-cell"><b>₹3,350</b><span>Seed due · verified after reset</span></div>
+    </div>
+
+    <div class="proof-grid">
+      <div class="test-table">
+        <div class="test-head"><span>API / TEST SCOPE</span><span>WHAT WAS VERIFIED</span><span>RESULT</span></div>
+        <div class="test-row">
+          <span class="endpoint">/api/health</span>
+          <span class="test-what"><strong>Zero-key mode</strong> + persistent JSON storage</span>
+          <span class="pass">PASS</span>
+        </div>
+        <div class="test-row">
+          <span class="endpoint">/api/parse</span>
+          <span class="test-what"><strong>Hindi / Telugu / English</strong> + corrections + guard</span>
+          <span class="pass">PASS</span>
+        </div>
+        <div class="test-row">
+          <span class="endpoint">/api/commit</span>
+          <span class="test-what"><strong>Token-only write.</strong> Client cannot invent money.</span>
+          <span class="pass">PASS</span>
+        </div>
+        <div class="test-row">
+          <span class="endpoint">/api/undo</span>
+          <span class="test-what"><strong>Reversibility</strong> restores byte-identical fingerprint</span>
+          <span class="pass">PASS</span>
+        </div>
+        <div class="test-row">
+          <span class="endpoint">/api/reset · /api/state</span>
+          <span class="test-what"><strong>Seed integrity</strong> after attacks, commits and reset</span>
+          <span class="pass">PASS</span>
+        </div>
+        <div class="test-row">
+          <span class="endpoint">Chromium E2E</span>
+          <span class="test-what"><strong>Desktop + 390px mobile</strong> · zero console errors</span>
+          <span class="pass">PASS</span>
+        </div>
+        <div class="table-note"><strong>Proof of restraint:</strong> blocked attacks leave the ledger fingerprint unchanged. No mutation, no ambiguity.</div>
+      </div>
+
+      <div class="side-stack">
+        <div class="terminal">
+          <div class="terminal-top"><span>ZERO-KEY STARTUP / VERIFIED</span><span>200 OK</span></div>
+          <div class="terminal-code">{
+  <span class="k">"mode"</span>: <span class="v">"Local Deterministic + Red Team Mode
+           (No API Key Required)"</span>,
+  <span class="k">"noKeyMode"</span>: <span class="g">true</span>,
+  <span class="k">"storage"</span>: { <span class="k">"driver"</span>: <span class="v">"json-file"</span>, <span class="k">"persistent"</span>: <span class="g">true</span> },
+  <span class="k">"ledger"</span>: { <span class="k">"customers"</span>: <span class="g">4</span>, <span class="k">"entries"</span>: <span class="g">8</span> }
+}</div>
+          <div class="seed-line">SEED · ₹8,400 UDHAAR <span class="dot-sep">·</span> ₹5,050 JAMA <span class="dot-sep">·</span> ₹3,350 DUE</div>
+        </div>
+        <div class="docker-card">
+          <div class="eyebrow">ONE-COMMAND SETUP</div>
+          <div class="docker-command">docker compose up --build</div>
+          <div class="docker-meta">
+            <span class="ports">ports: 3000:3000</span>
+            <span><span class="tick">✓</span> compose validated</span>
+            <span><span class="tick">✓</span> Dockerfile + .env.example</span>
+            <span><span class="tick">✓</span> persistent JSON ledger</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot">
+      <span class="thesis">VOICE IS PROBABILISTIC. MONEY IS NOT.</span>
+      <span>LOCAL FIRST <span class="dot-sep">·</span> PUBLIC PROOF <span class="dot-sep">·</span> ONE COMMAND</span>
+      <span class="folio">03 / 06</span>
+    </div>
+  </section>
+
+  <!-- 4 · MARKET -->
+  <section class="slide" id="slide-4">
+    <div class="rail">
+      <div class="rail-left"><span class="mark"></span> BOLKHATA <span class="dot-sep">/</span> MARKET</div>
+      <div class="rail-mid">WHO IT IS FOR &amp; WHY NOW</div>
+      <div class="rail-right">04 / 06</div>
+    </div>
+
+    <div class="market-head">
+      <div>
+        <div class="eyebrow"><span class="idx">04</span> USER &amp; MARKET OPPORTUNITY</div>
+        <h2 class="section-title">A 13-million-counter habit, waiting for a voice interface.</h2>
+      </div>
+      <p class="head-note">THE WEDGE: START WHERE UDHAAR IS DAILY, PERSONAL AND STILL PAPER-FIRST.</p>
+    </div>
+
+    <div class="market-grid">
+      <div class="audience">
+        <div class="audience-row">
+          <span class="audience-num">01</span>
+          <div>
+            <h3>Independent kirana stores</h3>
+            <p>The everyday neighborhood counter. High trust, high frequency, low patience for forms.</p>
+          </div>
+        </div>
+        <div class="audience-row">
+          <span class="audience-num">02</span>
+          <div>
+            <h3>General provision shops</h3>
+            <p>Broad SKU mix, repeat households, monthly credit cycles and WhatsApp-first relationships.</p>
+          </div>
+        </div>
+        <div class="audience-row">
+          <span class="audience-num">03</span>
+          <div>
+            <h3>Dairy / bakery counters</h3>
+            <p>Daily small-ticket credit where speed matters more than a full billing system.</p>
+          </div>
+        </div>
+        <div class="audience-row">
+          <span class="audience-num">04</span>
+          <div>
+            <h3>Small local wholesalers</h3>
+            <p>Distributor-side credit and collection relationships across nearby retail clusters.</p>
+          </div>
+        </div>
+        <p class="tier-note"><strong>ACROSS TIER-1, TIER-2 AND TIER-3 INDIA</strong> — where trust is local and the smartphone is already in hand.</p>
+      </div>
+
+      <div>
+        <div class="market-rows">
+          <div class="market-row">
+            <span class="market-code">TAM</span>
+            <div class="market-num">~12–13M<small>kirana + neighborhood retail</small></div>
+            <p class="market-copy"><strong>Total addressable market.</strong> Kirana and neighborhood retail stores across India relying on daily udhaar credit to retain repeat household buyers.</p>
+          </div>
+          <div class="market-row">
+            <span class="market-code">SAM</span>
+            <div class="market-num">4.5M<small>smartphone + UPI + WhatsApp</small></div>
+            <p class="market-copy"><strong>Serviceable market.</strong> Smartphone-enabled kirana owners already using UPI and WhatsApp daily for customer communication and collection.</p>
+          </div>
+          <div class="market-row">
+            <span class="market-code">SOM</span>
+            <div class="market-num">50K<small>active ledgers / year 1</small></div>
+            <p class="market-copy"><strong>Obtainable market.</strong> Active voice-first merchant ledgers across Andhra Pradesh, Telangana, Maharashtra and Hindi-belt retail clusters.</p>
+          </div>
+        </div>
+        <p class="market-source">WORKING MARKET MODEL · VALIDATE IN PILOT / ONBOARDING DATA</p>
+        <div class="beachhead">
+          <div class="micro-tag">Year-1 beachhead</div>
+          <div class="place-row"><span class="place">Kurnool</span><span class="place">Alampur</span><span class="place">Hyderabad</span><span class="place">Andhra Pradesh</span><span class="place">Telangana</span><span class="place">Maharashtra</span><span class="place">Hindi-belt clusters</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="market-bottom">
+      <p class="why-now"><strong>WHY NOW:</strong> UPI and WhatsApp are already daily rituals. Vernacular voice removes the last layer — typing — without asking the shopkeeper to change how they speak.</p>
+      <div class="som-target"><strong>50,000</strong> active ledgers / year 1</div>
+    </div>
+
+    <div class="foot">
+      <span class="thesis">VOICE IS PROBABILISTIC. MONEY IS NOT.</span>
+      <span>THE COUNTER IS THE DISTRIBUTION CHANNEL</span>
+      <span class="folio">04 / 06</span>
+    </div>
+  </section>
+
+  <!-- 5 · DEPENDENCIES -->
+  <section class="slide" id="slide-5">
+    <div class="rail">
+      <div class="rail-left"><span class="mark"></span> BOLKHATA <span class="dot-sep">/</span> RESILIENCE</div>
+      <div class="rail-mid">DEPENDENCIES · COST · OUTAGES</div>
+      <div class="rail-right">05 / 06</div>
+    </div>
+
+    <div class="dependencies-head">
+      <div>
+        <div class="eyebrow"><span class="idx">05</span> THE HONEST DEPENDENCY ANSWER</div>
+        <h2 class="section-title">Expensive models are optional. The khata is not.</h2>
+      </div>
+      <div class="zero-cost"><b>₹0</b><span>Marginal cost / core entry</span></div>
+    </div>
+
+    <div class="dep-grid">
+      <div>
+        <div class="dep-table">
+          <div class="dep-head"><span>LAYER</span><span>DEPENDS ON</span><span>IF IT FAILS</span></div>
+          <div class="dep-row">
+            <span class="dep-layer"><span class="dot"></span>VOICE INPUT</span>
+            <p class="dep-copy">Browser Web Speech API <strong>(en-IN, hi-IN, te-IN)</strong> + text/tap fallback.</p>
+            <p class="dep-copy dep-fail">Type or tap. The same deterministic parser handles it.</p>
+          </div>
+          <div class="dep-row">
+            <span class="dep-layer"><span class="dot"></span>OPTIONAL AI</span>
+            <p class="dep-copy">Gemini, OpenAI or Wispr Flow via <strong>.env</strong> for advanced item-level enrichment.</p>
+            <p class="dep-copy dep-fail">Automatic local fallback. Balances and direction unchanged.</p>
+          </div>
+          <div class="dep-row">
+            <span class="dep-layer"><span class="dot"></span>CORE ENGINE</span>
+            <p class="dep-copy"><strong>Node.js local parser + AI Red Team rule engine.</strong> No model in the money path.</p>
+            <p class="dep-copy dep-fail">No network-bound dependency. Keeps parsing and guarding.</p>
+          </div>
+          <div class="dep-row">
+            <span class="dep-layer"><span class="dot"></span>LEDGER</span>
+            <p class="dep-copy">Local persistent JSON ledger packaged in Docker. <strong>Port 3000.</strong></p>
+            <p class="dep-copy dep-fail">Disk-backed and restart-safe. One command to run.</p>
+          </div>
+        </div>
+        <p class="env-note">ENV KEYS · GEMINI_API_KEY · OPENAI_API_KEY · WISPR_FLOW_API_KEY &nbsp; / &nbsp; Optional, never required for a core entry.</p>
+      </div>
+
+      <div>
+        <div class="cost-card">
+          <div class="cost-head"><span>THE COST OF FRAGILITY</span><span>ILLUSTRATIVE</span></div>
+          <p class="cost-equation">₹1–₹3 per voice call<br><span class="bad">× 100+ counter entries / day</span></p>
+          <div class="cost-bars">
+            <div class="cost-bar"><span>EXTERNAL API</span><span class="bar-track"><span class="bar-fill"></span></span><span class="bar-value">₹3K–9K / mo</span></div>
+            <div class="cost-bar"><span>BOLKHATA CORE</span><span class="bar-track"><span class="bar-fill green"></span></span><span class="bar-value">₹0 / mo</span></div>
+          </div>
+          <p class="cost-note">Kirana margins cannot absorb a per-call tax on 100+ daily micro-transactions. Core path is 0 ms network · ₹0 marginal · 0 keys.</p>
+        </div>
+
+        <div class="failover">
+          <div class="micro-tag">GRACEFUL DEGRADATION / ALWAYS ON</div>
+          <div class="scenario-chips"><span class="scenario">NO KEY</span><span class="scenario">QUOTA EXCEEDED</span><span class="scenario">RATE LIMITED</span><span class="scenario">OFFLINE</span></div>
+          <div class="failover-flow"><strong>Local Deterministic Parser</strong> <span>→</span> <strong>Red Team Rule Engine</strong> <span>→</span> ledger stays open</div>
+          <div class="final">The demo does not stop when an API does.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dependencies-bottom">
+      <p class="guarantee">Optional AI may polish notes. It never owns <span class="green">amount, customer or direction</span>.<small>If the model disappears, the rupee path stays exactly where it was.</small></p>
+      <div class="bottom-tag">LOCAL FIRST<br>ZERO-KEY BY DEFAULT</div>
+    </div>
+
+    <div class="foot">
+      <span class="thesis">VOICE IS PROBABILISTIC. MONEY IS NOT.</span>
+      <span>NO KEY <span class="dot-sep">·</span> NO QUOTA <span class="dot-sep">·</span> NO EXCUSE</span>
+      <span class="folio">05 / 06</span>
+    </div>
+  </section>
+
+  <!-- 6 · LAUNCH -->
+  <section class="slide" id="slide-6">
+    <div class="rail">
+      <div class="rail-left"><span class="mark"></span> BOLKHATA <span class="dot-sep">/</span> LAUNCH</div>
+      <div class="rail-mid">GO-TO-MARKET &amp; FLYWHEEL</div>
+      <div class="rail-right">06 / 06</div>
+    </div>
+
+    <div class="launch-head">
+      <div>
+        <div class="eyebrow"><span class="idx">06</span> LAUNCH PLAN &amp; FLYWHEEL</div>
+        <h2 class="section-title">Win 100 counters. Let every reminder carry the next one.</h2>
+      </div>
+      <p class="head-note">BOTTOM-UP, NEIGHBORHOOD-FIRST. THE PRODUCT IS THE DISTRIBUTION.</p>
+    </div>
+
+    <div class="phase-grid">
+      <article class="phase">
+        <div class="phase-meta"><span class="num">PHASE 01</span><span>WEEKS 1–4</span></div>
+        <h3>First <em>100</em> shops.</h3>
+        <p>Direct doorstep onboarding in local kirana clusters — starting in <strong>Kurnool, Alampur and Hyderabad</strong>.</p>
+        <ul class="phase-list">
+          <li>3-minute setup at the counter</li>
+          <li>Pre-loaded customer templates</li>
+          <li>Zero-cost starter tier</li>
+        </ul>
+        <span class="phase-chip">TARGET: 100 active counters</span>
+      </article>
+
+      <article class="phase">
+        <div class="phase-meta"><span class="num">PHASE 02</span><span>MONTHS 2–4</span></div>
+        <h3>The WhatsApp <em>loop</em>.</h3>
+        <p>Every polite payment reminder carries a subtle <strong>“Sent via BolKhata”</strong> footer — turning every neighborhood customer and supplier into a discovery channel.</p>
+        <ul class="phase-list">
+          <li>Reminder = a useful branded touchpoint</li>
+          <li>Social proof travels with the request</li>
+          <li>Neighbor asks the shopkeeper: “What is this?”</li>
+        </ul>
+        <span class="phase-chip">TARGET: 5,000 shops</span>
+      </article>
+
+      <article class="phase">
+        <div class="phase-meta"><span class="num">PHASE 03</span><span>MONTHS 5–12</span></div>
+        <h3>Sustainable <em>monetization</em>.</h3>
+        <p>Keep the core voice khata <strong>free forever</strong> for small shops. Monetize optional pro features that deepen retention and counter economics.</p>
+        <ul class="phase-list">
+          <li>Multi-staff counter sync</li>
+          <li>Automated UPI payment links</li>
+          <li>Inventory reorder alerts</li>
+          <li>Distributor credit insights</li>
+        </ul>
+        <span class="phase-chip">TARGET: 50,000 ledgers / year 1</span>
+      </article>
+    </div>
+
+    <div class="flywheel">
+      <div class="flywheel-head">
+        <span class="eyebrow">THE GROWTH FLYWHEEL</span>
+        <span class="target">EVERY REMINDER IS A PRODUCT DEMO <strong>·</strong> EVERY COUNTER IS A CLUSTER</span>
+      </div>
+      <div class="loop">
+        <div class="loop-step"><b>Shop speaks</b><span>a 3-minute setup</span></div>
+        <div class="loop-arrow">→</div>
+        <div class="loop-step"><b>Ledger earns trust</b><span>1-tap, reversible</span></div>
+        <div class="loop-arrow">→</div>
+        <div class="loop-step"><b>Reminder is sent</b><span>polite WhatsApp nudge</span></div>
+        <div class="loop-arrow">→</div>
+        <div class="loop-step"><b>Customer sees footer</b><span>“Sent via BolKhata”</span></div>
+        <div class="loop-arrow">→</div>
+        <div class="loop-step"><b>Neighbor asks</b><span>the next shop onboards</span></div>
+      </div>
+    </div>
+
+    <div class="launch-close">
+      <span><strong>THE ASK:</strong> START WITH 100 KIRANA COUNTERS IN THE DECCAN BELT.</span>
+      <span>BOLKHATA <span class="dot-sep">·</span> BUILT FOR BHARAT'S 13M KIRANA STORES</span>
+    </div>
+
+    <div class="foot">
+      <span class="thesis">VOICE IS PROBABILISTIC. MONEY IS NOT.</span>
+      <span>LOCAL TRUST <span class="dot-sep">·</span> WHATSAPP DISTRIBUTION <span class="dot-sep">·</span> BHARAT SCALE</span>
+      <span class="folio">06 / 06</span>
+    </div>
+  </section>
+</main>
+</body>
+</html>
