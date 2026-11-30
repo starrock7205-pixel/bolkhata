@@ -7,6 +7,8 @@ A voice-first kirana khata with a deterministic money core, built for the
 > **Voice is probabilistic. Money is not.**
 > BolKhata is the trust layer between the two.
 
+[**Project page & live demo →**](https://starrock7205-pixel.github.io/bolkhata/)
+
 ![BolKhata desktop](docs/screenshot-desktop.png)
 
 ## The pitch

@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BolKhata — Voice is probabilistic. Money is not.</title>
+  <meta name="description" content="A voice-first kirana khata that hears Hindi, Telugu and English, then puts a deterministic, auditable wall between the transcript and the money.">
+  <meta name="theme-color" content="#f3ecdf">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d6047'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%23fffdf8'%3EB%3C/text%3E%3C/svg%3E">
+  <meta property="og:title" content="BolKhata — Voice is probabilistic. Money is not.">
+  <meta property="og:description" content="The deterministic trust layer for a voice-first kirana khata. Hindi, Telugu, English. Zero API keys.">
+  <meta property="og:image" content="screenshot-desktop.png">
+  <style>
+    :root {
+      --bg: #f3ecdf;
+      --paper: #fffdf8;
+      --ink: #14211b;
+      --ink-soft: #44544b;
+      --muted: #7a827a;
+      --line: #e5dac7;
+      --green: #0d6047;
+      --green-deep: #07382b;
+      --mint: #8ce0c2;
+      --terra: #c94f2d;
+      --gold: #d7a23f;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Noto Serif", serif;
+      --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Telugu", sans-serif;
+      --mono: "SFMono-Regular", "Cascadia Mono", "Liberation Mono", Consolas, monospace;
+      --shadow: 0 34px 80px -40px rgba(20, 33, 27, .42);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 720px at 102% -8%, rgba(215, 162, 63, .18), transparent 60%),
+        radial-gradient(900px 700px at -8% 32%, rgba(13, 96, 71, .09), transparent 58%),
+        var(--bg);
+      font-family: var(--sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image: repeating-linear-gradient(0deg, transparent 0 31px, rgba(20, 33, 27, .035) 31px 32px);
+      mask-image: linear-gradient(to bottom, #000, transparent 78%);
+    }
+    a { color: inherit; }
+    .wrap { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 22px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      color: var(--paper);
+      background: var(--green);
+      font: 600 24px/1 var(--serif);
+      box-shadow: 0 10px 24px -14px rgba(13, 96, 71, .8);
+    }
+    .brand strong { display: block; font: 600 20px/1.1 var(--serif); letter-spacing: -.02em; }
+    .brand small { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
+    .navlinks { display: flex; align-items: center; gap: 22px; font-size: 13px; font-weight: 600; }
+    .navlinks a { color: var(--ink-soft); text-decoration: none; }
+    .navlinks a:hover { color: var(--green); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      color: var(--paper);
+      background: var(--green);
+      box-shadow: 0 16px 30px -20px rgba(13, 96, 71, .85);
+    }
+    .btn-primary:hover { background: var(--green-deep); }
+    .btn-ghost { border-color: var(--line); background: rgba(255, 253, 248, .55); }
+    .btn-ghost:hover { background: var(--paper); box-shadow: var(--shadow); }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, .93fr) minmax(0, 1.07fr);
+      gap: 64px;
+      align-items: center;
+      padding: 64px 0 76px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 20px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: currentColor; }
+    h1 {
+      margin: 0;
+      font: 500 clamp(48px, 6.2vw, 82px)/.98 var(--serif);
+      letter-spacing: -.055em;
+    }
+    h1 em { color: var(--terra); font-style: italic; }
+    .lead {
+      max-width: 560px;
+      margin: 28px 0 0;
+      color: var(--ink-soft);
+      font-size: 17px;
+      line-height: 1.65;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .micro {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .micro li { display: flex; align-items: center; gap: 7px; }
+    .micro li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+    .visual { position: relative; }
+    .visual::before {
+      content: "";
+      position: absolute;
+      inset: 8% -7% -6% 9%;
+      border: 1px solid rgba(13, 96, 71, .16);
+      border-radius: 32px;
+      transform: rotate(3deg);
+      z-index: -1;
+    }
+    .browser {
+      overflow: hidden;
+      border: 1px solid rgba(20, 33, 27, .13);
+      border-radius: 22px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+    .browser-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper-2, #fbf6ec);
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #e3b6aa; }
+    .dot:nth-child(2) { background: #e8d29c; }
+    .dot:nth-child(3) { background: #a8d7c1; }
+    .browser-url {
+      flex: 1;
+      margin-left: 8px;
+      padding: 5px 12px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      color: var(--muted);
+      background: var(--paper);
+      font: 11px/1.2 var(--mono);
+    }
+    .browser img { display: block; width: 100%; height: auto; }
+    .floating {
+      position: absolute;
+      right: -18px;
+      bottom: 8%;
+      width: 178px;
+      padding: 17px 18px;
+      border: 1px solid rgba(13, 96, 71, .18);
+      border-radius: 18px;
+      background: var(--paper);
+      box-shadow: 0 22px 44px -26px rgba(20, 33, 27, .48);
+    }
+    .floating span { display: block; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .floating strong { display: block; margin-top: 4px; color: var(--green); font: 600 28px/1.1 var(--serif); font-variant-numeric: tabular-nums; }
+    .floating small { display: block; margin-top: 5px; color: var(--terra); font-size: 11px; font-weight: 700; }
+    .proof {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin: 0 0 78px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255, 253, 248, .62);
+    }
+    .stat { padding: 22px 26px; border-right: 1px solid var(--line); }
+    .stat:last-child { border-right: 0; }
+    .stat strong { display: block; color: var(--green); font: 600 30px/1 var(--serif); font-variant-numeric: tabular-nums; }
+    .stat span { display: block; margin-top: 8px; color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .section { padding: 0 0 84px; }
+    .section-head { max-width: 680px; margin-bottom: 30px; }
+    .kicker { margin: 0 0 10px; color: var(--terra); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { margin: 0; font: 500 clamp(31px, 3.6vw, 46px)/1.08 var(--serif); letter-spacing: -.035em; }
+    .section-head p { margin: 14px 0 0; color: var(--ink-soft); font-size: 16px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card {
+      padding: 27px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: rgba(255, 253, 248, .72);
+    }
+    .num {
+      display: inline-grid;
+      place-items: center;
+      width: 31px;
+      height: 31px;
+      margin-bottom: 20px;
+      border-radius: 9px;
+      color: var(--green);
+      background: #e1f0e9;
+      font: 800 12px/1 var(--sans);
+    }
+    .card h3 { margin: 0; font: 600 20px/1.25 var(--serif); letter-spacing: -.015em; }
+    .card p { margin: 10px 0 0; color: var(--ink-soft); font-size: 14px; line-height: 1.65; }
+    .run {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+      gap: 40px;
+      align-items: center;
+      padding: 34px;
+      border-radius: 24px;
+      color: var(--paper);
+      background: var(--green-deep);
+      box-shadow: var(--shadow);
+    }
+    .run h2 { color: var(--paper); }
+    .run p { margin: 12px 0 0; max-width: 500px; color: rgba(255, 253, 248, .68); font-size: 14px; }
+    .codebox {
+      overflow: hidden;
+      border: 1px solid rgba(255, 253, 248, .14);
+      border-radius: 14px;
+      background: rgba(7, 56, 43, .7);
+    }
+    .code-head { display: flex; justify-content: space-between; padding: 11px 15px; border-bottom: 1px solid rgba(255, 253, 248, .12); color: rgba(255, 253, 248, .5); font: 10px/1 var(--mono); letter-spacing: .1em; }
+    .codebox pre { margin: 0; padding: 22px 18px; overflow-x: auto; color: #c5f2df; font: 13px/1.8 var(--mono); }
+    .codebox .dim { color: rgba(255, 253, 248, .48); }
+    .codebox a { color: var(--mint); text-decoration: none; }
+    .note { margin-top: 16px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    footer { padding: 28px 0 40px; border-top: 1px solid var(--line); }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; color: var(--muted); font-size: 12px; }
+    .foot a { color: var(--ink-soft); text-decoration: none; font-weight: 600; }
+    .foot a:hover { color: var(--green); }
+    .footlinks { display: flex; gap: 20px; }
+    @media (max-width: 930px) {
+      .hero { grid-template-columns: 1fr; gap: 44px; padding-top: 36px; }
+      .visual { max-width: 680px; }
+      .proof { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .cards { grid-template-columns: 1fr; }
+      .run { grid-template-columns: 1fr; gap: 24px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 28px, 1180px); }
+      .topbar { padding: 16px 0; }
+      .navlinks a:not(.nav-cta) { display: none; }
+      .brand small { display: none; }
+      .hero { padding: 30px 0 52px; gap: 34px; }
+      h1 { font-size: clamp(44px, 13vw, 64px); }
+      .lead { margin-top: 20px; font-size: 15px; }
+      .actions .btn { width: 100%; }
+      .floating { right: 10px; bottom: -22px; }
+      .proof { margin-bottom: 54px; }
+      .stat { padding: 18px; }
+      .stat strong { font-size: 25px; }
+      .section { padding-bottom: 54px; }
+      .run { padding: 24px; }
+      .foot { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="BolKhata project page">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span><strong>BolKhata</strong><small>बोल खाता · voice-first khata</small></span>
+      </a>
+      <nav class="navlinks" aria-label="Project links">
+        <a href="https://github.com/starrock7205-pixel/bolkhata">GitHub</a>
+        <a href="https://github.com/starrock7205-pixel/bolkhata/blob/main/DEMO.md">Demo script</a>
+        <a class="btn btn-primary nav-cta" href="https://pdf-crew-exports-knowledge.trycloudflare.com">Launch live app <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Scaler × Wispr Flow · India Runs on Voice</p>
+          <h1>Voice is probabilistic.<br><em>Money is not.</em></h1>
+          <p class="lead">BolKhata is a kirana khata that hears Hindi, Telugu and English — then puts a deterministic, auditable wall between the transcript and the money. Speak naturally. Confirm once. Nothing moves until you do.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="https://pdf-crew-exports-knowledge.trycloudflare.com">Open the live ledger <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="https://github.com/starrock7205-pixel/bolkhata">Read the source</a>
+          </div>
+          <ul class="micro">
+            <li>Zero API key required</li>
+            <li>Hindi · Telugu · English</li>
+            <li>Every save reversible</li>
+          </ul>
+        </div>
+
+        <div class="visual">
+          <div class="browser">
+            <div class="browser-bar" aria-hidden="true">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+              <span class="browser-url">localhost:3000 · zero-key mode</span>
+            </div>
+            <img src="screenshot-desktop.png" alt="BolKhata desktop interface showing the seeded kirana ledger and the Zero-Mutation Shield" width="1440" height="1500">
+          </div>
+          <div class="floating" aria-hidden="true">
+            <span>Pending khata</span>
+            <strong>₹3,350</strong>
+            <small>4 customers · seeded</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="proof" aria-label="Project proof points">
+        <div class="stat"><strong>3</strong><span>Languages, code-mixed</span></div>
+        <div class="stat"><strong>0</strong><span>API keys required</span></div>
+        <div class="stat"><strong>1-tap</strong><span>Confirmation before money</span></div>
+        <div class="stat"><strong>100%</strong><span>Reversible entries</span></div>
+      </section>
+
+      <section class="section" id="how">
+        <div class="section-head">
+          <p class="kicker">The trust layer, not another voice wrapper</p>
+          <h2>Three proofs that the money is safe.</h2>
+          <p>Speech stays flexible. The ledger does not. BolKhata separates what it heard from what it is allowed to write.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <span class="num">01</span>
+            <h3>Self-correcting, local parsing</h3>
+            <p>“Ramesh ko 400… nahi 450 udhaar diya.” The local parser resolves the correction, the customer, the direction and the amount — in native or Roman script.</p>
+          </article>
+          <article class="card">
+            <span class="num">02</span>
+            <h3>Confirmation tokens, not blind commits</h3>
+            <p>The parser issues a short-lived draft token. The client can only send that token back. It cannot invent a customer, an amount or a direction.</p>
+          </article>
+          <article class="card">
+            <span class="num">03</span>
+            <h3>Zero-Mutation Shield</h3>
+            <p>Prompt injection, negative values and amounts over ₹1,00,000 are refused before the ledger is touched. Blocked attempts return a byte-identical fingerprint.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="run" aria-labelledby="run-title">
+        <div class="run">
+          <div>
+            <p class="kicker" style="color:var(--mint)">Permanent, judge-proof setup</p>
+            <h2 id="run-title">One command. No keys. No install.</h2>
+            <p>The complete product — backend, parser, guard, reminders and persistent ledger — runs locally on port 3000. The live link above is a temporary public instance of this exact app.</p>
+            <p class="note">GitHub Pages can only host this static project page: the real ledger needs a Node server and a writable JSON store. Use the Docker setup for a permanent instance.</p>
+          </div>
+          <div class="codebox">
+            <div class="code-head"><span>TERMINAL</span><span>Node 20 · Docker</span></div>
+            <pre><span class="dim"># in the repository root</span>
+docker compose up --build
+
+<span class="dim"># open</span>
+<a href="http://localhost:3000">http://localhost:3000</a>
+
+<span class="dim"># exact zero-key badge</span>
+Local Deterministic + Red Team Mode
+(No API Key Required)</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="foot">
+        <span>Built for the Scaler × Wispr Flow “India Runs on Voice” hackathon.</span>
+        <span class="footlinks">
+          <a href="https://github.com/starrock7205-pixel/bolkhata">GitHub</a>
+          <a href="https://github.com/starrock7205-pixel/bolkhata/blob/main/README.md">README</a>
+          <a href="https://github.com/starrock7205-pixel/bolkhata/blob/main/DEMO.md">Demo run sheet</a>
+        </span>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
