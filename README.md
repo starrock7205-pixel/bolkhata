@@ -11,6 +11,12 @@ A voice-first kirana khata with a deterministic money core, built for the
 
 ![BolKhata desktop](docs/screenshot-desktop.png)
 
+The GitHub Pages demo at the link above is fully serverless: its parser,
+confirmation tokens, Zero-Mutation Shield and persistent ledger run in the
+browser. Entries are stored in that browser's local storage and do not sync
+between devices. The Node/Docker setup below remains available for running the
+API-backed version locally.
+
 ## The pitch
 
 A kirana owner already talks like this:
@@ -192,7 +198,11 @@ public/styles.css         Warm-paper design system, responsive
 public/app.js             Vanilla client, no build step
 public/fonts/             Locally bundled Noto Sans Telugu (SIL OFL)
 data/khata.json           Persistent demo ledger
+docs/app.html              Static GitHub Pages app shell
+docs/local-engine.js       Browser parser, token checks and localStorage ledger
+docs/seed.json             GitHub Pages demo ledger
 tests/api.test.mjs        Zero-dependency API regression suite
+tests/pages-engine.test.mjs Serverless browser-engine regression suite
 Dockerfile                node:20-alpine, port 3000, healthcheck
 docker-compose.yml        Port mapping + persistent ./data volume
 ```
@@ -222,6 +232,12 @@ Run the API suite against a running app:
 ```bash
 npm test
 # or: BOLKHATA_URL=http://localhost:3000 node tests/api.test.mjs
+```
+
+Run the serverless Pages engine checks without starting a server:
+
+```bash
+npm run test:pages
 ```
 
 ## Zero-key guarantees

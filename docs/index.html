@@ -306,7 +306,7 @@
       <nav class="navlinks" aria-label="Project links">
         <a href="https://github.com/starrock7205-pixel/bolkhata">GitHub</a>
         <a href="https://github.com/starrock7205-pixel/bolkhata/blob/main/DEMO.md">Demo script</a>
-        <a class="btn btn-primary nav-cta" href="https://pdf-crew-exports-knowledge.trycloudflare.com">Launch live app <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-primary nav-cta" href="./app.html">Launch live app <span aria-hidden="true">↗</span></a>
       </nav>
     </header>
 
@@ -317,7 +317,7 @@
           <h1>Voice is probabilistic.<br><em>Money is not.</em></h1>
           <p class="lead">BolKhata is a kirana khata that hears Hindi, Telugu and English — then puts a deterministic, auditable wall between the transcript and the money. Speak naturally. Confirm once. Nothing moves until you do.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="https://pdf-crew-exports-knowledge.trycloudflare.com">Open the live ledger <span aria-hidden="true">→</span></a>
+            <a class="btn btn-primary" href="./app.html">Open the live ledger <span aria-hidden="true">→</span></a>
             <a class="btn btn-ghost" href="https://github.com/starrock7205-pixel/bolkhata">Read the source</a>
           </div>
           <ul class="micro">
@@ -331,7 +331,7 @@
           <div class="browser">
             <div class="browser-bar" aria-hidden="true">
               <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-              <span class="browser-url">localhost:3000 · zero-key mode</span>
+              <span class="browser-url">GitHub Pages · zero-key mode</span>
             </div>
             <img src="screenshot-desktop.png" alt="BolKhata desktop interface showing the seeded kirana ledger and the Zero-Mutation Shield" width="1440" height="1500">
           </div>
@@ -378,22 +378,18 @@
       <section class="section" id="run" aria-labelledby="run-title">
         <div class="run">
           <div>
-            <p class="kicker" style="color:var(--mint)">Permanent, judge-proof setup</p>
-            <h2 id="run-title">One command. No keys. No install.</h2>
-            <p>The complete product — backend, parser, guard, reminders and persistent ledger — runs locally on port 3000. The live link above is a temporary public instance of this exact app.</p>
-            <p class="note">GitHub Pages can only host this static project page: the real ledger needs a Node server and a writable JSON store. Use the Docker setup for a permanent instance.</p>
+            <p class="kicker" style="color:var(--mint)">Live, judge-proof demo</p>
+            <h2 id="run-title">Try it live. No keys. No install.</h2>
+            <p>The complete interactive product — parser, guard, reminders and persistent ledger — runs in your browser. The live link above opens this serverless version on GitHub Pages.</p>
+            <p class="note">Your khata stays in this browser’s local storage. No API key, external backend, or account is required.</p>
           </div>
           <div class="codebox">
-            <div class="code-head"><span>TERMINAL</span><span>Node 20 · Docker</span></div>
-            <pre><span class="dim"># in the repository root</span>
-docker compose up --build
+            <div class="code-head"><span>QUICK DEMO</span><span>Browser · local storage</span></div>
+            <pre><span class="dim"># try the built-in Hindi sample</span>
+Ramesh ko 400, nahi 450 udhaar diya
 
-<span class="dim"># open</span>
-<a href="http://localhost:3000">http://localhost:3000</a>
-
-<span class="dim"># exact zero-key badge</span>
-Local Deterministic + Red Team Mode
-(No API Key Required)</pre>
+<span class="dim"># review → confirm → audit</span>
+<a href="./app.html">Open the serverless ledger →</a></pre>
           </div>
         </div>
       </section>

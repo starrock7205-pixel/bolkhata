@@ -6,7 +6,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node tests/api.test.mjs"
+    "test": "node tests/api.test.mjs",
+    "test:pages": "node tests/pages-engine.test.mjs"
   },
   "engines": {
     "node": ">=20"
